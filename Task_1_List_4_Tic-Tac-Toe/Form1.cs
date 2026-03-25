@@ -3,10 +3,12 @@ namespace Task_1_List_4_Tic_Tac_Toe;
 public partial class Form1 : Form
 {
     string currentTure = "X";
-    int rows = 3;
-    int cols = 3;
+    static int rows = 3;
+    static int cols = 3;
     private List<int> points = Enumerable.Repeat(0,8).ToList();
     bool isWin = false;
+    bool vsPlayer  = false;
+
     
     public Form1()
     {
@@ -29,6 +31,7 @@ public partial class Form1 : Form
 
     void StartGame(bool withOtherPlayer)
     {
+        vsPlayer = withOtherPlayer;
         panel1.Visible = false;
         tableLayoutPanel1.Visible = true;
         
@@ -76,7 +79,7 @@ public partial class Form1 : Form
             button.Name = "button" + (i + 1);
             button.Dock = DockStyle.Fill;
             button.Margin = new Padding(0);
-            button.Click += ButtonClick;
+            button.Click += ButtonClickVsPlayer;
             tableLayoutPanel2.Controls.Add(button);
 
         }
@@ -84,35 +87,154 @@ public partial class Form1 : Form
         
     }
 
-    private bool checkWin()
+    private bool CheckWin()
     {
         return points.Any(point => point == 15 || point == 6);
+
+    }
+
+    private void PCMove()
+    {
+        int pos = 0;
+        int pCWinScore = 6 - 2;
+        int playerWinScore = 15 - 5;
+        Control c;
+        // PC can win
+        if (points.Any(point => point == pCWinScore))
+        {
+            pos = points.IndexOf(points.First(point => point == pCWinScore));
+            for (int i = 0; i < 3; i++)
+            {
+                int col = pos -2;
+                int row = i + 1;
+
+                if (pos < 3)
+                {
+                    col = i + 1;
+                    row = pos + 1;
+                }
+                
+                if (pos == 6)
+                {
+                    col = i + 1;
+                    row = col;
+
+                }
+                else if (pos == 7)
+                {
+                    row = i + 1;
+                    col = 4 - row;
+                }
+                
+                c = tableLayoutPanel2.GetControlFromPosition(col, row);
+                
+                if (c is Button button && button.Text == "")
+                {
+                    button.Text = "O";
+                    AddPoint(button);
+                    TableLayoutPanelCellPosition position = tableLayoutPanel2.GetPositionFromControl(button);
+                    string move = $"{currentTure}: K: {position.Column} W: {position.Row}\n";
+                    richTextBox1.Text += move;
+                    break;
+                }
+                
+            }
+        }
+        else if (points.Any(point => point == playerWinScore))
+        {
+            pos = points.IndexOf(points.First(point => point == playerWinScore));
+            for (int i = 0; i < 3; i++)
+            {
+                int col = i + 1;
+                int row = pos - 2;
+
+                if (pos < 3)
+                {
+                    col = i + 1;
+                    row = pos + 1;
+                }
+                
+                if (pos == 6)
+                {
+                    col = i + 1;
+                    row = col;
+
+                }
+                else if (pos == 7)
+                {
+                    row = i + 1;
+                    col = 4 - row;
+                }
+                
+                c = tableLayoutPanel2.GetControlFromPosition(col, row);
+                
+                if (c is Button button && button.Text == "")
+                {
+                    button.Text = "O";
+                    AddPoint(button);
+                    TableLayoutPanelCellPosition position = tableLayoutPanel2.GetPositionFromControl(button);
+                    string move = $"{currentTure}: K: {position.Column} W: {position.Row}\n";
+                    richTextBox1.Text += move;
+                    break;
+                }
+            }
+        }
+        else
+        {
+            while (true)
+            {
+                Random random = new Random();
+                c = tableLayoutPanel2.GetControlFromPosition(random.Next(1, rows), random.Next(1, cols));
+                if (c is Button button && button.Text == "")
+                {
+                    button.Text = "O";
+                    AddPoint(button);
+                    TableLayoutPanelCellPosition position = tableLayoutPanel2.GetPositionFromControl(button);
+                    string move = $"{currentTure}: K: {position.Column} W: {position.Row}\n";
+                    richTextBox1.Text += move;
+                    break;
+                }
+            }
+        }
+        
+        
+    }
+
+    private bool isTie()
+    {
+        return !points.Any(point => point != 12 && point != 9);
     }
     
-    
-    
-    
-    private void ButtonClick(object sender, EventArgs e)
+    private void AddPoint(Button button)
     {
-        var button = (Button)sender;
-        if (button.Text != "" || isWin) return;
-        button.Text = currentTure;
-        
         TableLayoutPanelCellPosition position = tableLayoutPanel2.GetPositionFromControl(button);
-
         points[0 + position.Row- 1] += button.Text == "X" ? 5 : 2;
         points[3 + position.Column - 1] += button.Text == "X" ? 5 : 2;
-        
         if(position.Row - 1 == position.Column - 1)
             points[6] += button.Text == "X" ? 5 : 2;
         if(position.Row - 1 + position.Column - 1 == 2)
             points[7] += button.Text == "X" ? 5 : 2;
+    }
+    
+    private void ButtonClickVsPlayer(object sender, EventArgs e)
+    {
+        var button = (Button)sender;
+        if (button.Text != "" || isWin) return;
+        if (!vsPlayer && currentTure == "O") return;
+        button.Text = currentTure;
+        
+        AddPoint(button);
+        
 
+        
+        
+        
+        TableLayoutPanelCellPosition position = tableLayoutPanel2.GetPositionFromControl(button);
         string move = $"{currentTure}: K: {position.Column} W: {position.Row}\n";
         richTextBox1.Text += move;
         
         
-        if (checkWin())
+        if (CheckWin())
         {
             string win = $"{currentTure} Wygrywa!";
             label1.Text = win;
@@ -120,9 +242,39 @@ public partial class Form1 : Form
             richTextBox1.Text += win;
             return;
         }
+
+        if (isTie())
+        {
+            label1.Text = "REMIS";
+            isWin = true;
+            richTextBox1.Text += "REMIS";
+            return;
+        }
         
         
         currentTure = currentTure == "X" ? "O" : "X";
+        if (!vsPlayer)
+        {
+            label1.Text = $"Tura: {currentTure}";
+            PCMove();
+            currentTure = "X";
+            
+            if (CheckWin())
+            {
+                string win = $"{currentTure} Wygrywa!";
+                label1.Text = win;
+                isWin =  true;
+                richTextBox1.Text += win;
+                return;
+            }
+            if (isTie())
+            {
+                label1.Text = "REMIS";
+                isWin = true;
+                richTextBox1.Text += "REMIS";
+                return;
+            }
+        }
         label1.Text = $"Tura: {currentTure}";
     }
     
