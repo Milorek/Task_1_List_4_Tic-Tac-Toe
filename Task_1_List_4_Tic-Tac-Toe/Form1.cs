@@ -95,38 +95,40 @@ public partial class Form1 : Form
 
     private void PCMove()
     {
-        int pos = 0;
+        
         int pCWinScore = 6 - 2;
         int playerWinScore = 15 - 5;
         Control c;
         // PC can win
-        if (points.Any(point => point == pCWinScore))
+        int pos = points.IndexOf(pCWinScore);
+        if(pos == -1)
+            pos = points.IndexOf(playerWinScore);
+        if (pos != -1)
         {
-            pos = points.IndexOf(points.First(point => point == pCWinScore));
-            for (int i = 0; i < 3; i++)
+            int targetCol = -1;
+            int targetRow = -1;
+            if( pos < 3)
+                targetRow = pos + 1;
+            else if( pos < 6)
+                targetCol = pos -2;
+            for (int i = 1; i <= 3; i++)
             {
-                int col = pos -2;
-                int row = i + 1;
+                int curCol = (targetCol == -1)? i : targetCol;
+                int curRow = (targetRow == -1)? i : targetRow;
 
-                if (pos < 3)
-                {
-                    col = i + 1;
-                    row = pos + 1;
-                }
-                
                 if (pos == 6)
                 {
-                    col = i + 1;
-                    row = col;
-
+                    curCol = i;
+                    curRow = i;
                 }
-                else if (pos == 7)
+
+                if (pos == 7)
                 {
-                    row = i + 1;
-                    col = 4 - row;
+                    curCol = i;
+                    curRow = 4-i;
                 }
                 
-                c = tableLayoutPanel2.GetControlFromPosition(col, row);
+                c = tableLayoutPanel2.GetControlFromPosition(curCol, curRow);
                 
                 if (c is Button button && button.Text == "")
                 {
@@ -135,48 +137,9 @@ public partial class Form1 : Form
                     TableLayoutPanelCellPosition position = tableLayoutPanel2.GetPositionFromControl(button);
                     string move = $"{currentTure}: K: {position.Column} W: {position.Row}\n";
                     richTextBox1.Text += move;
-                    break;
+                    return;
                 }
                 
-            }
-        }
-        else if (points.Any(point => point == playerWinScore))
-        {
-            pos = points.IndexOf(points.First(point => point == playerWinScore));
-            for (int i = 0; i < 3; i++)
-            {
-                int col = i + 1;
-                int row = pos - 2;
-
-                if (pos < 3)
-                {
-                    col = i + 1;
-                    row = pos + 1;
-                }
-                
-                if (pos == 6)
-                {
-                    col = i + 1;
-                    row = col;
-
-                }
-                else if (pos == 7)
-                {
-                    row = i + 1;
-                    col = 4 - row;
-                }
-                
-                c = tableLayoutPanel2.GetControlFromPosition(col, row);
-                
-                if (c is Button button && button.Text == "")
-                {
-                    button.Text = "O";
-                    AddPoint(button);
-                    TableLayoutPanelCellPosition position = tableLayoutPanel2.GetPositionFromControl(button);
-                    string move = $"{currentTure}: K: {position.Column} W: {position.Row}\n";
-                    richTextBox1.Text += move;
-                    break;
-                }
             }
         }
         else
@@ -184,7 +147,7 @@ public partial class Form1 : Form
             while (true)
             {
                 Random random = new Random();
-                c = tableLayoutPanel2.GetControlFromPosition(random.Next(1, rows), random.Next(1, cols));
+                c = tableLayoutPanel2.GetControlFromPosition(random.Next(1, rows+1), random.Next(1, cols+1));
                 if (c is Button button && button.Text == "")
                 {
                     button.Text = "O";
@@ -192,7 +155,7 @@ public partial class Form1 : Form
                     TableLayoutPanelCellPosition position = tableLayoutPanel2.GetPositionFromControl(button);
                     string move = $"{currentTure}: K: {position.Column} W: {position.Row}\n";
                     richTextBox1.Text += move;
-                    break;
+                    return;
                 }
             }
         }
@@ -257,7 +220,6 @@ public partial class Form1 : Form
         {
             label1.Text = $"Tura: {currentTure}";
             PCMove();
-            currentTure = "X";
             
             if (CheckWin())
             {
@@ -274,6 +236,7 @@ public partial class Form1 : Form
                 richTextBox1.Text += "REMIS";
                 return;
             }
+            currentTure = "X";
         }
         label1.Text = $"Tura: {currentTure}";
     }
