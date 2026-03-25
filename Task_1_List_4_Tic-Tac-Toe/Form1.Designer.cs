@@ -34,8 +34,8 @@ partial class Form1
         button1 = new System.Windows.Forms.Button();
         tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
         richTextBox1 = new System.Windows.Forms.RichTextBox();
-        panel2 = new System.Windows.Forms.Panel();
         label1 = new System.Windows.Forms.Label();
+        tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
         panel1.SuspendLayout();
         tableLayoutPanel1.SuspendLayout();
         SuspendLayout();
@@ -46,7 +46,7 @@ partial class Form1
         panel1.Controls.Add(button1);
         panel1.Location = new System.Drawing.Point(301, 159);
         panel1.Name = "panel1";
-        panel1.Size = new System.Drawing.Size(200, 100);
+        panel1.Size = new System.Drawing.Size(200, 106);
         panel1.TabIndex = 1;
         // 
         // button2
@@ -57,6 +57,7 @@ partial class Form1
         button2.TabIndex = 1;
         button2.Text = "vs PC";
         button2.UseVisualStyleBackColor = true;
+        button2.Click += button2_Click;
         // 
         // button1
         // 
@@ -66,6 +67,7 @@ partial class Form1
         button1.TabIndex = 0;
         button1.Text = "vs Player";
         button1.UseVisualStyleBackColor = true;
+        button1.Click += button1_Click;
         // 
         // tableLayoutPanel1
         // 
@@ -74,7 +76,7 @@ partial class Form1
         tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 83F));
         tableLayoutPanel1.Controls.Add(richTextBox1, 0, 1);
         tableLayoutPanel1.Controls.Add(label1, 1, 0);
-        tableLayoutPanel1.Controls.Add(panel2, 1, 1);
+        tableLayoutPanel1.Controls.Add(tableLayoutPanel2, 1, 1);
         tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
         tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
         tableLayoutPanel1.Name = "tableLayoutPanel1";
@@ -94,15 +96,6 @@ partial class Form1
         richTextBox1.TabIndex = 1;
         richTextBox1.Text = "";
         // 
-        // panel2
-        // 
-        panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-        panel2.Location = new System.Drawing.Point(139, 50);
-        panel2.Name = "panel2";
-        panel2.Size = new System.Drawing.Size(658, 397);
-        panel2.TabIndex = 2;
-        panel2.Visible = false;
-        // 
         // label1
         // 
         label1.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom));
@@ -112,22 +105,36 @@ partial class Form1
         label1.TabIndex = 3;
         label1.Text = "Tura: ";
         // 
+        // tableLayoutPanel2
+        // 
+        tableLayoutPanel2.ColumnCount = 2;
+        tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 49.24012F));
+        tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50.75988F));
+        tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
+        tableLayoutPanel2.Location = new System.Drawing.Point(139, 50);
+        tableLayoutPanel2.Name = "tableLayoutPanel2";
+        tableLayoutPanel2.RowCount = 2;
+        tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+        tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+        tableLayoutPanel2.Size = new System.Drawing.Size(658, 397);
+        tableLayoutPanel2.TabIndex = 4;
+        // 
         // Form1
         // 
         AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         ClientSize = new System.Drawing.Size(800, 450);
-        Controls.Add(panel1);
         Controls.Add(tableLayoutPanel1);
+        Controls.Add(panel1);
         Text = "Form1";
         panel1.ResumeLayout(false);
         tableLayoutPanel1.ResumeLayout(false);
         ResumeLayout(false);
     }
 
-    private System.Windows.Forms.Label label1;
+    private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
 
-    private System.Windows.Forms.Panel panel2;
+    private System.Windows.Forms.Label label1;
 
     private System.Windows.Forms.RichTextBox richTextBox1;
 
