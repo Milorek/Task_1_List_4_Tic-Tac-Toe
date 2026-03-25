@@ -92,6 +92,7 @@ partial class Form1
         richTextBox1.Dock = System.Windows.Forms.DockStyle.Fill;
         richTextBox1.Location = new System.Drawing.Point(3, 50);
         richTextBox1.Name = "richTextBox1";
+        richTextBox1.ReadOnly = true;
         richTextBox1.Size = new System.Drawing.Size(130, 397);
         richTextBox1.TabIndex = 1;
         richTextBox1.Text = "";

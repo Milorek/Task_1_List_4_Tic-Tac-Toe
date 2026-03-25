@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Task_1_List_4_Tic-Tac-Toe")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+32b65404ee5712a25d588ea92dd79a80b8e1ce78")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ec723d8f561d8cf3ca441c9180769ed76dfc6f08")]
 [assembly: System.Reflection.AssemblyProductAttribute("Task_1_List_4_Tic-Tac-Toe")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Task_1_List_4_Tic-Tac-Toe")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -2,9 +2,16 @@ namespace Task_1_List_4_Tic_Tac_Toe;
 
 public partial class Form1 : Form
 {
+    string currentTure = "X";
+    int rows = 3;
+    int cols = 3;
+    private List<int> points = Enumerable.Repeat(0,8).ToList();
+    bool isWin = false;
+    
     public Form1()
     {
         InitializeComponent();
+        label1.Text = $"Tura: {currentTure}";
     }
 
 
@@ -24,8 +31,7 @@ public partial class Form1 : Form
     {
         panel1.Visible = false;
         tableLayoutPanel1.Visible = true;
-        int rows = 10;
-        int cols = 6;
+        
         
         tableLayoutPanel2.ColumnStyles.Clear();
         tableLayoutPanel2.RowStyles.Clear();
@@ -53,9 +59,9 @@ public partial class Form1 : Form
             tableLayoutPanel2.Controls.Add(label, i,0);
         }
 
-        for (int i = 1; i <= rows; i++)
+        for (var i = 1; i <= rows; i++)
         {
-            Label label = new Label();
+            var label = new Label();
             label.Text = $"{i}";
             label.Dock = DockStyle.Fill;
             tableLayoutPanel2.Controls.Add(label, 0, i);
@@ -63,14 +69,14 @@ public partial class Form1 : Form
         
         
         
-        for (int i = 0; i < rows * cols; i++)
+        for (var i = 0; i < rows * cols; i++)
         {
-            Button button = new Button();
+            var button = new Button();
             button.Text = "";
             button.Name = "button" + (i + 1);
             button.Dock = DockStyle.Fill;
             button.Margin = new Padding(0);
-
+            button.Click += ButtonClick;
             tableLayoutPanel2.Controls.Add(button);
 
         }
@@ -78,5 +84,46 @@ public partial class Form1 : Form
         
     }
 
+    private bool checkWin()
+    {
+        return points.Any(point => point == 15 || point == 6);
+    }
+    
+    
+    
+    
+    private void ButtonClick(object sender, EventArgs e)
+    {
+        var button = (Button)sender;
+        if (button.Text != "" || isWin) return;
+        button.Text = currentTure;
+        
+        TableLayoutPanelCellPosition position = tableLayoutPanel2.GetPositionFromControl(button);
+
+        points[0 + position.Row- 1] += button.Text == "X" ? 5 : 2;
+        points[3 + position.Column - 1] += button.Text == "X" ? 5 : 2;
+        
+        if(position.Row - 1 == position.Column - 1)
+            points[6] += button.Text == "X" ? 5 : 2;
+        if(position.Row - 1 + position.Column - 1 == 2)
+            points[7] += button.Text == "X" ? 5 : 2;
+
+        string move = $"{currentTure}: K: {position.Column} W: {position.Row}\n";
+        richTextBox1.Text += move;
+        
+        
+        if (checkWin())
+        {
+            string win = $"{currentTure} Wygrywa!";
+            label1.Text = win;
+            isWin =  true;
+            richTextBox1.Text += win;
+            return;
+        }
+        
+        
+        currentTure = currentTure == "X" ? "O" : "X";
+        label1.Text = $"Tura: {currentTure}";
+    }
     
 }
