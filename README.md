@@ -23,14 +23,11 @@ Projekt kładzie duży nacisk na stworzenie algorytmu sztucznej inteligencji, kt
 ## 🎥 Prezentacja aplikacji
 ![git_Tic_Tac_Toe](https://github.com/user-attachments/assets/c79feba9-57b9-4aec-a3be-022a57de9942)
 
-
----
-
-##❗UWAGA!
- Projekt nie zawiera wygenerowanych plików binarnych (folderów bin/obj).
- Przed uruchomieniem skompiluj projekt.
- 
 ---
 
 ## 🚀 Uruchomienie lokalne
 Projekt nie wymaga żadnych zewnętrznych zależności. Wystarczy sklonować repozytorium i uruchomić w dowolnym IDE obsługującym .NET (Visual Studio / Rider).
+
+❌ UWAGA
+Projekt nie zawiera wygenerowanych plików binarnych (folderów bin/obj).
+Przed uruchomieniem skompiluj projekt.
