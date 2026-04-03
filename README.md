@@ -26,7 +26,7 @@ Projekt kładzie duży nacisk na stworzenie algorytmu sztucznej inteligencji, kt
 
 ---
 
-##❗ UWAGA!
+##❗UWAGA!
  Projekt nie zawiera wygenerowanych plików binarnych (folderów bin/obj).
  Przed uruchomieniem skompiluj projekt.
  
